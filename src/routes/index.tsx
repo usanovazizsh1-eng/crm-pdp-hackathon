@@ -1,26 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
-  component: Index,
+  beforeLoad: () => {
+    if (typeof window === "undefined") throw redirect({ to: "/login" });
+    const raw = localStorage.getItem("pdp.currentUser");
+    if (!raw) throw redirect({ to: "/login" });
+    try {
+      const u = JSON.parse(raw);
+      const map: Record<string, string> = { admin: "/admin", teacher: "/teacher", tutor: "/tutor", student: "/student" };
+      throw redirect({ to: map[u.role] ?? "/login" });
+    } catch (e) {
+      throw e;
+    }
+  },
+  component: () => null,
 });
-
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
-
-function Index() {
-  return <PlaceholderIndex />;
-}
