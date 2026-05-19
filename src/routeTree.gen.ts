@@ -9,38 +9,233 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppTutorRouteImport } from './routes/_app.tutor'
+import { Route as AppTeacherRouteImport } from './routes/_app.teacher'
+import { Route as AppStudentRouteImport } from './routes/_app.student'
+import { Route as AppAdminRouteImport } from './routes/_app.admin'
+import { Route as AppTutorGradesRouteImport } from './routes/_app.tutor.grades'
+import { Route as AppTeacherGradesRouteImport } from './routes/_app.teacher.grades'
+import { Route as AppStudentRequestsRouteImport } from './routes/_app.student.requests'
+import { Route as AppAdminStudentsRouteImport } from './routes/_app.admin.students'
+import { Route as AppAdminRiskRouteImport } from './routes/_app.admin.risk'
+import { Route as AppAdminRequestsRouteImport } from './routes/_app.admin.requests'
+import { Route as AppAdminReportsRouteImport } from './routes/_app.admin.reports'
+import { Route as AppAdminRankingRouteImport } from './routes/_app.admin.ranking'
+import { Route as AppAdminAuditRouteImport } from './routes/_app.admin.audit'
 
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppTutorRoute = AppTutorRouteImport.update({
+  id: '/tutor',
+  path: '/tutor',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTeacherRoute = AppTeacherRouteImport.update({
+  id: '/teacher',
+  path: '/teacher',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppStudentRoute = AppStudentRouteImport.update({
+  id: '/student',
+  path: '/student',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminRoute = AppAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTutorGradesRoute = AppTutorGradesRouteImport.update({
+  id: '/grades',
+  path: '/grades',
+  getParentRoute: () => AppTutorRoute,
+} as any)
+const AppTeacherGradesRoute = AppTeacherGradesRouteImport.update({
+  id: '/grades',
+  path: '/grades',
+  getParentRoute: () => AppTeacherRoute,
+} as any)
+const AppStudentRequestsRoute = AppStudentRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => AppStudentRoute,
+} as any)
+const AppAdminStudentsRoute = AppAdminStudentsRouteImport.update({
+  id: '/students',
+  path: '/students',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminRiskRoute = AppAdminRiskRouteImport.update({
+  id: '/risk',
+  path: '/risk',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminRequestsRoute = AppAdminRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminReportsRoute = AppAdminReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminRankingRoute = AppAdminRankingRouteImport.update({
+  id: '/ranking',
+  path: '/ranking',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminAuditRoute = AppAdminAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AppAdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/admin': typeof AppAdminRouteWithChildren
+  '/student': typeof AppStudentRouteWithChildren
+  '/teacher': typeof AppTeacherRouteWithChildren
+  '/tutor': typeof AppTutorRouteWithChildren
+  '/admin/audit': typeof AppAdminAuditRoute
+  '/admin/ranking': typeof AppAdminRankingRoute
+  '/admin/reports': typeof AppAdminReportsRoute
+  '/admin/requests': typeof AppAdminRequestsRoute
+  '/admin/risk': typeof AppAdminRiskRoute
+  '/admin/students': typeof AppAdminStudentsRoute
+  '/student/requests': typeof AppStudentRequestsRoute
+  '/teacher/grades': typeof AppTeacherGradesRoute
+  '/tutor/grades': typeof AppTutorGradesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/admin': typeof AppAdminRouteWithChildren
+  '/student': typeof AppStudentRouteWithChildren
+  '/teacher': typeof AppTeacherRouteWithChildren
+  '/tutor': typeof AppTutorRouteWithChildren
+  '/admin/audit': typeof AppAdminAuditRoute
+  '/admin/ranking': typeof AppAdminRankingRoute
+  '/admin/reports': typeof AppAdminReportsRoute
+  '/admin/requests': typeof AppAdminRequestsRoute
+  '/admin/risk': typeof AppAdminRiskRoute
+  '/admin/students': typeof AppAdminStudentsRoute
+  '/student/requests': typeof AppStudentRequestsRoute
+  '/teacher/grades': typeof AppTeacherGradesRoute
+  '/tutor/grades': typeof AppTutorGradesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_app/admin': typeof AppAdminRouteWithChildren
+  '/_app/student': typeof AppStudentRouteWithChildren
+  '/_app/teacher': typeof AppTeacherRouteWithChildren
+  '/_app/tutor': typeof AppTutorRouteWithChildren
+  '/_app/admin/audit': typeof AppAdminAuditRoute
+  '/_app/admin/ranking': typeof AppAdminRankingRoute
+  '/_app/admin/reports': typeof AppAdminReportsRoute
+  '/_app/admin/requests': typeof AppAdminRequestsRoute
+  '/_app/admin/risk': typeof AppAdminRiskRoute
+  '/_app/admin/students': typeof AppAdminStudentsRoute
+  '/_app/student/requests': typeof AppStudentRequestsRoute
+  '/_app/teacher/grades': typeof AppTeacherGradesRoute
+  '/_app/tutor/grades': typeof AppTutorGradesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/admin'
+    | '/student'
+    | '/teacher'
+    | '/tutor'
+    | '/admin/audit'
+    | '/admin/ranking'
+    | '/admin/reports'
+    | '/admin/requests'
+    | '/admin/risk'
+    | '/admin/students'
+    | '/student/requests'
+    | '/teacher/grades'
+    | '/tutor/grades'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/admin'
+    | '/student'
+    | '/teacher'
+    | '/tutor'
+    | '/admin/audit'
+    | '/admin/ranking'
+    | '/admin/reports'
+    | '/admin/requests'
+    | '/admin/risk'
+    | '/admin/students'
+    | '/student/requests'
+    | '/teacher/grades'
+    | '/tutor/grades'
+  id:
+    | '__root__'
+    | '/'
+    | '/_app'
+    | '/login'
+    | '/_app/admin'
+    | '/_app/student'
+    | '/_app/teacher'
+    | '/_app/tutor'
+    | '/_app/admin/audit'
+    | '/_app/admin/ranking'
+    | '/_app/admin/reports'
+    | '/_app/admin/requests'
+    | '/_app/admin/risk'
+    | '/_app/admin/students'
+    | '/_app/student/requests'
+    | '/_app/teacher/grades'
+    | '/_app/tutor/grades'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +243,179 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app/tutor': {
+      id: '/_app/tutor'
+      path: '/tutor'
+      fullPath: '/tutor'
+      preLoaderRoute: typeof AppTutorRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/teacher': {
+      id: '/_app/teacher'
+      path: '/teacher'
+      fullPath: '/teacher'
+      preLoaderRoute: typeof AppTeacherRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/student': {
+      id: '/_app/student'
+      path: '/student'
+      fullPath: '/student'
+      preLoaderRoute: typeof AppStudentRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/admin': {
+      id: '/_app/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AppAdminRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/tutor/grades': {
+      id: '/_app/tutor/grades'
+      path: '/grades'
+      fullPath: '/tutor/grades'
+      preLoaderRoute: typeof AppTutorGradesRouteImport
+      parentRoute: typeof AppTutorRoute
+    }
+    '/_app/teacher/grades': {
+      id: '/_app/teacher/grades'
+      path: '/grades'
+      fullPath: '/teacher/grades'
+      preLoaderRoute: typeof AppTeacherGradesRouteImport
+      parentRoute: typeof AppTeacherRoute
+    }
+    '/_app/student/requests': {
+      id: '/_app/student/requests'
+      path: '/requests'
+      fullPath: '/student/requests'
+      preLoaderRoute: typeof AppStudentRequestsRouteImport
+      parentRoute: typeof AppStudentRoute
+    }
+    '/_app/admin/students': {
+      id: '/_app/admin/students'
+      path: '/students'
+      fullPath: '/admin/students'
+      preLoaderRoute: typeof AppAdminStudentsRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/risk': {
+      id: '/_app/admin/risk'
+      path: '/risk'
+      fullPath: '/admin/risk'
+      preLoaderRoute: typeof AppAdminRiskRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/requests': {
+      id: '/_app/admin/requests'
+      path: '/requests'
+      fullPath: '/admin/requests'
+      preLoaderRoute: typeof AppAdminRequestsRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/reports': {
+      id: '/_app/admin/reports'
+      path: '/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AppAdminReportsRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/ranking': {
+      id: '/_app/admin/ranking'
+      path: '/ranking'
+      fullPath: '/admin/ranking'
+      preLoaderRoute: typeof AppAdminRankingRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/audit': {
+      id: '/_app/admin/audit'
+      path: '/audit'
+      fullPath: '/admin/audit'
+      preLoaderRoute: typeof AppAdminAuditRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
   }
 }
 
+interface AppAdminRouteChildren {
+  AppAdminAuditRoute: typeof AppAdminAuditRoute
+  AppAdminRankingRoute: typeof AppAdminRankingRoute
+  AppAdminReportsRoute: typeof AppAdminReportsRoute
+  AppAdminRequestsRoute: typeof AppAdminRequestsRoute
+  AppAdminRiskRoute: typeof AppAdminRiskRoute
+  AppAdminStudentsRoute: typeof AppAdminStudentsRoute
+}
+
+const AppAdminRouteChildren: AppAdminRouteChildren = {
+  AppAdminAuditRoute: AppAdminAuditRoute,
+  AppAdminRankingRoute: AppAdminRankingRoute,
+  AppAdminReportsRoute: AppAdminReportsRoute,
+  AppAdminRequestsRoute: AppAdminRequestsRoute,
+  AppAdminRiskRoute: AppAdminRiskRoute,
+  AppAdminStudentsRoute: AppAdminStudentsRoute,
+}
+
+const AppAdminRouteWithChildren = AppAdminRoute._addFileChildren(
+  AppAdminRouteChildren,
+)
+
+interface AppStudentRouteChildren {
+  AppStudentRequestsRoute: typeof AppStudentRequestsRoute
+}
+
+const AppStudentRouteChildren: AppStudentRouteChildren = {
+  AppStudentRequestsRoute: AppStudentRequestsRoute,
+}
+
+const AppStudentRouteWithChildren = AppStudentRoute._addFileChildren(
+  AppStudentRouteChildren,
+)
+
+interface AppTeacherRouteChildren {
+  AppTeacherGradesRoute: typeof AppTeacherGradesRoute
+}
+
+const AppTeacherRouteChildren: AppTeacherRouteChildren = {
+  AppTeacherGradesRoute: AppTeacherGradesRoute,
+}
+
+const AppTeacherRouteWithChildren = AppTeacherRoute._addFileChildren(
+  AppTeacherRouteChildren,
+)
+
+interface AppTutorRouteChildren {
+  AppTutorGradesRoute: typeof AppTutorGradesRoute
+}
+
+const AppTutorRouteChildren: AppTutorRouteChildren = {
+  AppTutorGradesRoute: AppTutorGradesRoute,
+}
+
+const AppTutorRouteWithChildren = AppTutorRoute._addFileChildren(
+  AppTutorRouteChildren,
+)
+
+interface AppRouteChildren {
+  AppAdminRoute: typeof AppAdminRouteWithChildren
+  AppStudentRoute: typeof AppStudentRouteWithChildren
+  AppTeacherRoute: typeof AppTeacherRouteWithChildren
+  AppTutorRoute: typeof AppTutorRouteWithChildren
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAdminRoute: AppAdminRouteWithChildren,
+  AppStudentRoute: AppStudentRouteWithChildren,
+  AppTeacherRoute: AppTeacherRouteWithChildren,
+  AppTutorRoute: AppTutorRouteWithChildren,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
+  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
