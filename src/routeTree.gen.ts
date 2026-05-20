@@ -16,15 +16,46 @@ import { Route as AppTutorRouteImport } from './routes/_app.tutor'
 import { Route as AppTeacherRouteImport } from './routes/_app.teacher'
 import { Route as AppStudentRouteImport } from './routes/_app.student'
 import { Route as AppAdminRouteImport } from './routes/_app.admin'
-import { Route as AppTutorGradesRouteImport } from './routes/_app.tutor.grades'
-import { Route as AppTeacherGradesRouteImport } from './routes/_app.teacher.grades'
-import { Route as AppStudentRequestsRouteImport } from './routes/_app.student.requests'
+import { Route as AppTutorTutorScoresRouteImport } from './routes/_app.tutor.tutor-scores'
+import { Route as AppTutorStudentsRouteImport } from './routes/_app.tutor.students'
+import { Route as AppTutorSocialActivityRouteImport } from './routes/_app.tutor.social-activity'
+import { Route as AppTutorResponsibilityRouteImport } from './routes/_app.tutor.responsibility'
+import { Route as AppTutorProfileRouteImport } from './routes/_app.tutor.profile'
+import { Route as AppTutorDashboardRouteImport } from './routes/_app.tutor.dashboard'
+import { Route as AppTutorCommentsRouteImport } from './routes/_app.tutor.comments'
+import { Route as AppTeacherStudentsRouteImport } from './routes/_app.teacher.students'
+import { Route as AppTeacherProfileRouteImport } from './routes/_app.teacher.profile'
+import { Route as AppTeacherMonthlyScoresRouteImport } from './routes/_app.teacher.monthly-scores'
+import { Route as AppTeacherGroupsRouteImport } from './routes/_app.teacher.groups'
+import { Route as AppTeacherDashboardRouteImport } from './routes/_app.teacher.dashboard'
+import { Route as AppTeacherCommentsRouteImport } from './routes/_app.teacher.comments'
+import { Route as AppTeacherAssignmentScoresRouteImport } from './routes/_app.teacher.assignment-scores'
+import { Route as AppStudentScoresRouteImport } from './routes/_app.student.scores'
+import { Route as AppStudentProfileRouteImport } from './routes/_app.student.profile'
+import { Route as AppStudentNotificationsRouteImport } from './routes/_app.student.notifications'
+import { Route as AppStudentNewRequestRouteImport } from './routes/_app.student.new-request'
+import { Route as AppStudentDashboardRouteImport } from './routes/_app.student.dashboard'
+import { Route as AppStudentAttendanceRouteImport } from './routes/_app.student.attendance'
+import { Route as AppStudentAssignmentsRouteImport } from './routes/_app.student.assignments'
+import { Route as AppStudentActivityRequestsRouteImport } from './routes/_app.student.activity-requests'
+import { Route as AppAdminTutorsRouteImport } from './routes/_app.admin.tutors'
 import { Route as AppAdminStudentsRouteImport } from './routes/_app.admin.students'
-import { Route as AppAdminRiskRouteImport } from './routes/_app.admin.risk'
-import { Route as AppAdminRequestsRouteImport } from './routes/_app.admin.requests'
+import { Route as AppAdminSettingsRouteImport } from './routes/_app.admin.settings'
+import { Route as AppAdminRiskMonitoringRouteImport } from './routes/_app.admin.risk-monitoring'
 import { Route as AppAdminReportsRouteImport } from './routes/_app.admin.reports'
+import { Route as AppAdminRecoveryRouteImport } from './routes/_app.admin.recovery'
 import { Route as AppAdminRankingRouteImport } from './routes/_app.admin.ranking'
-import { Route as AppAdminAuditRouteImport } from './routes/_app.admin.audit'
+import { Route as AppAdminPenaltiesRouteImport } from './routes/_app.admin.penalties'
+import { Route as AppAdminMentorsRouteImport } from './routes/_app.admin.mentors'
+import { Route as AppAdminGroupsRouteImport } from './routes/_app.admin.groups'
+import { Route as AppAdminEmploymentRouteImport } from './routes/_app.admin.employment'
+import { Route as AppAdminDisciplineRouteImport } from './routes/_app.admin.discipline'
+import { Route as AppAdminDashboardRouteImport } from './routes/_app.admin.dashboard'
+import { Route as AppAdminAuditLogRouteImport } from './routes/_app.admin.audit-log'
+import { Route as AppAdminAttendanceRouteImport } from './routes/_app.admin.attendance'
+import { Route as AppAdminAssignmentsRouteImport } from './routes/_app.admin.assignments'
+import { Route as AppAdminActivityRequestsRouteImport } from './routes/_app.admin.activity-requests'
+import { Route as AppAdminAcademicRouteImport } from './routes/_app.admin.academic'
 
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
@@ -60,34 +91,136 @@ const AppAdminRoute = AppAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AppRoute,
 } as any)
-const AppTutorGradesRoute = AppTutorGradesRouteImport.update({
-  id: '/grades',
-  path: '/grades',
+const AppTutorTutorScoresRoute = AppTutorTutorScoresRouteImport.update({
+  id: '/tutor-scores',
+  path: '/tutor-scores',
   getParentRoute: () => AppTutorRoute,
 } as any)
-const AppTeacherGradesRoute = AppTeacherGradesRouteImport.update({
-  id: '/grades',
-  path: '/grades',
+const AppTutorStudentsRoute = AppTutorStudentsRouteImport.update({
+  id: '/students',
+  path: '/students',
+  getParentRoute: () => AppTutorRoute,
+} as any)
+const AppTutorSocialActivityRoute = AppTutorSocialActivityRouteImport.update({
+  id: '/social-activity',
+  path: '/social-activity',
+  getParentRoute: () => AppTutorRoute,
+} as any)
+const AppTutorResponsibilityRoute = AppTutorResponsibilityRouteImport.update({
+  id: '/responsibility',
+  path: '/responsibility',
+  getParentRoute: () => AppTutorRoute,
+} as any)
+const AppTutorProfileRoute = AppTutorProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AppTutorRoute,
+} as any)
+const AppTutorDashboardRoute = AppTutorDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppTutorRoute,
+} as any)
+const AppTutorCommentsRoute = AppTutorCommentsRouteImport.update({
+  id: '/comments',
+  path: '/comments',
+  getParentRoute: () => AppTutorRoute,
+} as any)
+const AppTeacherStudentsRoute = AppTeacherStudentsRouteImport.update({
+  id: '/students',
+  path: '/students',
   getParentRoute: () => AppTeacherRoute,
 } as any)
-const AppStudentRequestsRoute = AppStudentRequestsRouteImport.update({
-  id: '/requests',
-  path: '/requests',
+const AppTeacherProfileRoute = AppTeacherProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AppTeacherRoute,
+} as any)
+const AppTeacherMonthlyScoresRoute = AppTeacherMonthlyScoresRouteImport.update({
+  id: '/monthly-scores',
+  path: '/monthly-scores',
+  getParentRoute: () => AppTeacherRoute,
+} as any)
+const AppTeacherGroupsRoute = AppTeacherGroupsRouteImport.update({
+  id: '/groups',
+  path: '/groups',
+  getParentRoute: () => AppTeacherRoute,
+} as any)
+const AppTeacherDashboardRoute = AppTeacherDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppTeacherRoute,
+} as any)
+const AppTeacherCommentsRoute = AppTeacherCommentsRouteImport.update({
+  id: '/comments',
+  path: '/comments',
+  getParentRoute: () => AppTeacherRoute,
+} as any)
+const AppTeacherAssignmentScoresRoute =
+  AppTeacherAssignmentScoresRouteImport.update({
+    id: '/assignment-scores',
+    path: '/assignment-scores',
+    getParentRoute: () => AppTeacherRoute,
+  } as any)
+const AppStudentScoresRoute = AppStudentScoresRouteImport.update({
+  id: '/scores',
+  path: '/scores',
   getParentRoute: () => AppStudentRoute,
+} as any)
+const AppStudentProfileRoute = AppStudentProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AppStudentRoute,
+} as any)
+const AppStudentNotificationsRoute = AppStudentNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => AppStudentRoute,
+} as any)
+const AppStudentNewRequestRoute = AppStudentNewRequestRouteImport.update({
+  id: '/new-request',
+  path: '/new-request',
+  getParentRoute: () => AppStudentRoute,
+} as any)
+const AppStudentDashboardRoute = AppStudentDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppStudentRoute,
+} as any)
+const AppStudentAttendanceRoute = AppStudentAttendanceRouteImport.update({
+  id: '/attendance',
+  path: '/attendance',
+  getParentRoute: () => AppStudentRoute,
+} as any)
+const AppStudentAssignmentsRoute = AppStudentAssignmentsRouteImport.update({
+  id: '/assignments',
+  path: '/assignments',
+  getParentRoute: () => AppStudentRoute,
+} as any)
+const AppStudentActivityRequestsRoute =
+  AppStudentActivityRequestsRouteImport.update({
+    id: '/activity-requests',
+    path: '/activity-requests',
+    getParentRoute: () => AppStudentRoute,
+  } as any)
+const AppAdminTutorsRoute = AppAdminTutorsRouteImport.update({
+  id: '/tutors',
+  path: '/tutors',
+  getParentRoute: () => AppAdminRoute,
 } as any)
 const AppAdminStudentsRoute = AppAdminStudentsRouteImport.update({
   id: '/students',
   path: '/students',
   getParentRoute: () => AppAdminRoute,
 } as any)
-const AppAdminRiskRoute = AppAdminRiskRouteImport.update({
-  id: '/risk',
-  path: '/risk',
+const AppAdminSettingsRoute = AppAdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => AppAdminRoute,
 } as any)
-const AppAdminRequestsRoute = AppAdminRequestsRouteImport.update({
-  id: '/requests',
-  path: '/requests',
+const AppAdminRiskMonitoringRoute = AppAdminRiskMonitoringRouteImport.update({
+  id: '/risk-monitoring',
+  path: '/risk-monitoring',
   getParentRoute: () => AppAdminRoute,
 } as any)
 const AppAdminReportsRoute = AppAdminReportsRouteImport.update({
@@ -95,14 +228,70 @@ const AppAdminReportsRoute = AppAdminReportsRouteImport.update({
   path: '/reports',
   getParentRoute: () => AppAdminRoute,
 } as any)
+const AppAdminRecoveryRoute = AppAdminRecoveryRouteImport.update({
+  id: '/recovery',
+  path: '/recovery',
+  getParentRoute: () => AppAdminRoute,
+} as any)
 const AppAdminRankingRoute = AppAdminRankingRouteImport.update({
   id: '/ranking',
   path: '/ranking',
   getParentRoute: () => AppAdminRoute,
 } as any)
-const AppAdminAuditRoute = AppAdminAuditRouteImport.update({
-  id: '/audit',
-  path: '/audit',
+const AppAdminPenaltiesRoute = AppAdminPenaltiesRouteImport.update({
+  id: '/penalties',
+  path: '/penalties',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminMentorsRoute = AppAdminMentorsRouteImport.update({
+  id: '/mentors',
+  path: '/mentors',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminGroupsRoute = AppAdminGroupsRouteImport.update({
+  id: '/groups',
+  path: '/groups',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminEmploymentRoute = AppAdminEmploymentRouteImport.update({
+  id: '/employment',
+  path: '/employment',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminDisciplineRoute = AppAdminDisciplineRouteImport.update({
+  id: '/discipline',
+  path: '/discipline',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminDashboardRoute = AppAdminDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminAuditLogRoute = AppAdminAuditLogRouteImport.update({
+  id: '/audit-log',
+  path: '/audit-log',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminAttendanceRoute = AppAdminAttendanceRouteImport.update({
+  id: '/attendance',
+  path: '/attendance',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminAssignmentsRoute = AppAdminAssignmentsRouteImport.update({
+  id: '/assignments',
+  path: '/assignments',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminActivityRequestsRoute =
+  AppAdminActivityRequestsRouteImport.update({
+    id: '/activity-requests',
+    path: '/activity-requests',
+    getParentRoute: () => AppAdminRoute,
+  } as any)
+const AppAdminAcademicRoute = AppAdminAcademicRouteImport.update({
+  id: '/academic',
+  path: '/academic',
   getParentRoute: () => AppAdminRoute,
 } as any)
 
@@ -113,15 +302,46 @@ export interface FileRoutesByFullPath {
   '/student': typeof AppStudentRouteWithChildren
   '/teacher': typeof AppTeacherRouteWithChildren
   '/tutor': typeof AppTutorRouteWithChildren
-  '/admin/audit': typeof AppAdminAuditRoute
+  '/admin/academic': typeof AppAdminAcademicRoute
+  '/admin/activity-requests': typeof AppAdminActivityRequestsRoute
+  '/admin/assignments': typeof AppAdminAssignmentsRoute
+  '/admin/attendance': typeof AppAdminAttendanceRoute
+  '/admin/audit-log': typeof AppAdminAuditLogRoute
+  '/admin/dashboard': typeof AppAdminDashboardRoute
+  '/admin/discipline': typeof AppAdminDisciplineRoute
+  '/admin/employment': typeof AppAdminEmploymentRoute
+  '/admin/groups': typeof AppAdminGroupsRoute
+  '/admin/mentors': typeof AppAdminMentorsRoute
+  '/admin/penalties': typeof AppAdminPenaltiesRoute
   '/admin/ranking': typeof AppAdminRankingRoute
+  '/admin/recovery': typeof AppAdminRecoveryRoute
   '/admin/reports': typeof AppAdminReportsRoute
-  '/admin/requests': typeof AppAdminRequestsRoute
-  '/admin/risk': typeof AppAdminRiskRoute
+  '/admin/risk-monitoring': typeof AppAdminRiskMonitoringRoute
+  '/admin/settings': typeof AppAdminSettingsRoute
   '/admin/students': typeof AppAdminStudentsRoute
-  '/student/requests': typeof AppStudentRequestsRoute
-  '/teacher/grades': typeof AppTeacherGradesRoute
-  '/tutor/grades': typeof AppTutorGradesRoute
+  '/admin/tutors': typeof AppAdminTutorsRoute
+  '/student/activity-requests': typeof AppStudentActivityRequestsRoute
+  '/student/assignments': typeof AppStudentAssignmentsRoute
+  '/student/attendance': typeof AppStudentAttendanceRoute
+  '/student/dashboard': typeof AppStudentDashboardRoute
+  '/student/new-request': typeof AppStudentNewRequestRoute
+  '/student/notifications': typeof AppStudentNotificationsRoute
+  '/student/profile': typeof AppStudentProfileRoute
+  '/student/scores': typeof AppStudentScoresRoute
+  '/teacher/assignment-scores': typeof AppTeacherAssignmentScoresRoute
+  '/teacher/comments': typeof AppTeacherCommentsRoute
+  '/teacher/dashboard': typeof AppTeacherDashboardRoute
+  '/teacher/groups': typeof AppTeacherGroupsRoute
+  '/teacher/monthly-scores': typeof AppTeacherMonthlyScoresRoute
+  '/teacher/profile': typeof AppTeacherProfileRoute
+  '/teacher/students': typeof AppTeacherStudentsRoute
+  '/tutor/comments': typeof AppTutorCommentsRoute
+  '/tutor/dashboard': typeof AppTutorDashboardRoute
+  '/tutor/profile': typeof AppTutorProfileRoute
+  '/tutor/responsibility': typeof AppTutorResponsibilityRoute
+  '/tutor/social-activity': typeof AppTutorSocialActivityRoute
+  '/tutor/students': typeof AppTutorStudentsRoute
+  '/tutor/tutor-scores': typeof AppTutorTutorScoresRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -130,15 +350,46 @@ export interface FileRoutesByTo {
   '/student': typeof AppStudentRouteWithChildren
   '/teacher': typeof AppTeacherRouteWithChildren
   '/tutor': typeof AppTutorRouteWithChildren
-  '/admin/audit': typeof AppAdminAuditRoute
+  '/admin/academic': typeof AppAdminAcademicRoute
+  '/admin/activity-requests': typeof AppAdminActivityRequestsRoute
+  '/admin/assignments': typeof AppAdminAssignmentsRoute
+  '/admin/attendance': typeof AppAdminAttendanceRoute
+  '/admin/audit-log': typeof AppAdminAuditLogRoute
+  '/admin/dashboard': typeof AppAdminDashboardRoute
+  '/admin/discipline': typeof AppAdminDisciplineRoute
+  '/admin/employment': typeof AppAdminEmploymentRoute
+  '/admin/groups': typeof AppAdminGroupsRoute
+  '/admin/mentors': typeof AppAdminMentorsRoute
+  '/admin/penalties': typeof AppAdminPenaltiesRoute
   '/admin/ranking': typeof AppAdminRankingRoute
+  '/admin/recovery': typeof AppAdminRecoveryRoute
   '/admin/reports': typeof AppAdminReportsRoute
-  '/admin/requests': typeof AppAdminRequestsRoute
-  '/admin/risk': typeof AppAdminRiskRoute
+  '/admin/risk-monitoring': typeof AppAdminRiskMonitoringRoute
+  '/admin/settings': typeof AppAdminSettingsRoute
   '/admin/students': typeof AppAdminStudentsRoute
-  '/student/requests': typeof AppStudentRequestsRoute
-  '/teacher/grades': typeof AppTeacherGradesRoute
-  '/tutor/grades': typeof AppTutorGradesRoute
+  '/admin/tutors': typeof AppAdminTutorsRoute
+  '/student/activity-requests': typeof AppStudentActivityRequestsRoute
+  '/student/assignments': typeof AppStudentAssignmentsRoute
+  '/student/attendance': typeof AppStudentAttendanceRoute
+  '/student/dashboard': typeof AppStudentDashboardRoute
+  '/student/new-request': typeof AppStudentNewRequestRoute
+  '/student/notifications': typeof AppStudentNotificationsRoute
+  '/student/profile': typeof AppStudentProfileRoute
+  '/student/scores': typeof AppStudentScoresRoute
+  '/teacher/assignment-scores': typeof AppTeacherAssignmentScoresRoute
+  '/teacher/comments': typeof AppTeacherCommentsRoute
+  '/teacher/dashboard': typeof AppTeacherDashboardRoute
+  '/teacher/groups': typeof AppTeacherGroupsRoute
+  '/teacher/monthly-scores': typeof AppTeacherMonthlyScoresRoute
+  '/teacher/profile': typeof AppTeacherProfileRoute
+  '/teacher/students': typeof AppTeacherStudentsRoute
+  '/tutor/comments': typeof AppTutorCommentsRoute
+  '/tutor/dashboard': typeof AppTutorDashboardRoute
+  '/tutor/profile': typeof AppTutorProfileRoute
+  '/tutor/responsibility': typeof AppTutorResponsibilityRoute
+  '/tutor/social-activity': typeof AppTutorSocialActivityRoute
+  '/tutor/students': typeof AppTutorStudentsRoute
+  '/tutor/tutor-scores': typeof AppTutorTutorScoresRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -149,15 +400,46 @@ export interface FileRoutesById {
   '/_app/student': typeof AppStudentRouteWithChildren
   '/_app/teacher': typeof AppTeacherRouteWithChildren
   '/_app/tutor': typeof AppTutorRouteWithChildren
-  '/_app/admin/audit': typeof AppAdminAuditRoute
+  '/_app/admin/academic': typeof AppAdminAcademicRoute
+  '/_app/admin/activity-requests': typeof AppAdminActivityRequestsRoute
+  '/_app/admin/assignments': typeof AppAdminAssignmentsRoute
+  '/_app/admin/attendance': typeof AppAdminAttendanceRoute
+  '/_app/admin/audit-log': typeof AppAdminAuditLogRoute
+  '/_app/admin/dashboard': typeof AppAdminDashboardRoute
+  '/_app/admin/discipline': typeof AppAdminDisciplineRoute
+  '/_app/admin/employment': typeof AppAdminEmploymentRoute
+  '/_app/admin/groups': typeof AppAdminGroupsRoute
+  '/_app/admin/mentors': typeof AppAdminMentorsRoute
+  '/_app/admin/penalties': typeof AppAdminPenaltiesRoute
   '/_app/admin/ranking': typeof AppAdminRankingRoute
+  '/_app/admin/recovery': typeof AppAdminRecoveryRoute
   '/_app/admin/reports': typeof AppAdminReportsRoute
-  '/_app/admin/requests': typeof AppAdminRequestsRoute
-  '/_app/admin/risk': typeof AppAdminRiskRoute
+  '/_app/admin/risk-monitoring': typeof AppAdminRiskMonitoringRoute
+  '/_app/admin/settings': typeof AppAdminSettingsRoute
   '/_app/admin/students': typeof AppAdminStudentsRoute
-  '/_app/student/requests': typeof AppStudentRequestsRoute
-  '/_app/teacher/grades': typeof AppTeacherGradesRoute
-  '/_app/tutor/grades': typeof AppTutorGradesRoute
+  '/_app/admin/tutors': typeof AppAdminTutorsRoute
+  '/_app/student/activity-requests': typeof AppStudentActivityRequestsRoute
+  '/_app/student/assignments': typeof AppStudentAssignmentsRoute
+  '/_app/student/attendance': typeof AppStudentAttendanceRoute
+  '/_app/student/dashboard': typeof AppStudentDashboardRoute
+  '/_app/student/new-request': typeof AppStudentNewRequestRoute
+  '/_app/student/notifications': typeof AppStudentNotificationsRoute
+  '/_app/student/profile': typeof AppStudentProfileRoute
+  '/_app/student/scores': typeof AppStudentScoresRoute
+  '/_app/teacher/assignment-scores': typeof AppTeacherAssignmentScoresRoute
+  '/_app/teacher/comments': typeof AppTeacherCommentsRoute
+  '/_app/teacher/dashboard': typeof AppTeacherDashboardRoute
+  '/_app/teacher/groups': typeof AppTeacherGroupsRoute
+  '/_app/teacher/monthly-scores': typeof AppTeacherMonthlyScoresRoute
+  '/_app/teacher/profile': typeof AppTeacherProfileRoute
+  '/_app/teacher/students': typeof AppTeacherStudentsRoute
+  '/_app/tutor/comments': typeof AppTutorCommentsRoute
+  '/_app/tutor/dashboard': typeof AppTutorDashboardRoute
+  '/_app/tutor/profile': typeof AppTutorProfileRoute
+  '/_app/tutor/responsibility': typeof AppTutorResponsibilityRoute
+  '/_app/tutor/social-activity': typeof AppTutorSocialActivityRoute
+  '/_app/tutor/students': typeof AppTutorStudentsRoute
+  '/_app/tutor/tutor-scores': typeof AppTutorTutorScoresRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -168,15 +450,46 @@ export interface FileRouteTypes {
     | '/student'
     | '/teacher'
     | '/tutor'
-    | '/admin/audit'
+    | '/admin/academic'
+    | '/admin/activity-requests'
+    | '/admin/assignments'
+    | '/admin/attendance'
+    | '/admin/audit-log'
+    | '/admin/dashboard'
+    | '/admin/discipline'
+    | '/admin/employment'
+    | '/admin/groups'
+    | '/admin/mentors'
+    | '/admin/penalties'
     | '/admin/ranking'
+    | '/admin/recovery'
     | '/admin/reports'
-    | '/admin/requests'
-    | '/admin/risk'
+    | '/admin/risk-monitoring'
+    | '/admin/settings'
     | '/admin/students'
-    | '/student/requests'
-    | '/teacher/grades'
-    | '/tutor/grades'
+    | '/admin/tutors'
+    | '/student/activity-requests'
+    | '/student/assignments'
+    | '/student/attendance'
+    | '/student/dashboard'
+    | '/student/new-request'
+    | '/student/notifications'
+    | '/student/profile'
+    | '/student/scores'
+    | '/teacher/assignment-scores'
+    | '/teacher/comments'
+    | '/teacher/dashboard'
+    | '/teacher/groups'
+    | '/teacher/monthly-scores'
+    | '/teacher/profile'
+    | '/teacher/students'
+    | '/tutor/comments'
+    | '/tutor/dashboard'
+    | '/tutor/profile'
+    | '/tutor/responsibility'
+    | '/tutor/social-activity'
+    | '/tutor/students'
+    | '/tutor/tutor-scores'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -185,15 +498,46 @@ export interface FileRouteTypes {
     | '/student'
     | '/teacher'
     | '/tutor'
-    | '/admin/audit'
+    | '/admin/academic'
+    | '/admin/activity-requests'
+    | '/admin/assignments'
+    | '/admin/attendance'
+    | '/admin/audit-log'
+    | '/admin/dashboard'
+    | '/admin/discipline'
+    | '/admin/employment'
+    | '/admin/groups'
+    | '/admin/mentors'
+    | '/admin/penalties'
     | '/admin/ranking'
+    | '/admin/recovery'
     | '/admin/reports'
-    | '/admin/requests'
-    | '/admin/risk'
+    | '/admin/risk-monitoring'
+    | '/admin/settings'
     | '/admin/students'
-    | '/student/requests'
-    | '/teacher/grades'
-    | '/tutor/grades'
+    | '/admin/tutors'
+    | '/student/activity-requests'
+    | '/student/assignments'
+    | '/student/attendance'
+    | '/student/dashboard'
+    | '/student/new-request'
+    | '/student/notifications'
+    | '/student/profile'
+    | '/student/scores'
+    | '/teacher/assignment-scores'
+    | '/teacher/comments'
+    | '/teacher/dashboard'
+    | '/teacher/groups'
+    | '/teacher/monthly-scores'
+    | '/teacher/profile'
+    | '/teacher/students'
+    | '/tutor/comments'
+    | '/tutor/dashboard'
+    | '/tutor/profile'
+    | '/tutor/responsibility'
+    | '/tutor/social-activity'
+    | '/tutor/students'
+    | '/tutor/tutor-scores'
   id:
     | '__root__'
     | '/'
@@ -203,15 +547,46 @@ export interface FileRouteTypes {
     | '/_app/student'
     | '/_app/teacher'
     | '/_app/tutor'
-    | '/_app/admin/audit'
+    | '/_app/admin/academic'
+    | '/_app/admin/activity-requests'
+    | '/_app/admin/assignments'
+    | '/_app/admin/attendance'
+    | '/_app/admin/audit-log'
+    | '/_app/admin/dashboard'
+    | '/_app/admin/discipline'
+    | '/_app/admin/employment'
+    | '/_app/admin/groups'
+    | '/_app/admin/mentors'
+    | '/_app/admin/penalties'
     | '/_app/admin/ranking'
+    | '/_app/admin/recovery'
     | '/_app/admin/reports'
-    | '/_app/admin/requests'
-    | '/_app/admin/risk'
+    | '/_app/admin/risk-monitoring'
+    | '/_app/admin/settings'
     | '/_app/admin/students'
-    | '/_app/student/requests'
-    | '/_app/teacher/grades'
-    | '/_app/tutor/grades'
+    | '/_app/admin/tutors'
+    | '/_app/student/activity-requests'
+    | '/_app/student/assignments'
+    | '/_app/student/attendance'
+    | '/_app/student/dashboard'
+    | '/_app/student/new-request'
+    | '/_app/student/notifications'
+    | '/_app/student/profile'
+    | '/_app/student/scores'
+    | '/_app/teacher/assignment-scores'
+    | '/_app/teacher/comments'
+    | '/_app/teacher/dashboard'
+    | '/_app/teacher/groups'
+    | '/_app/teacher/monthly-scores'
+    | '/_app/teacher/profile'
+    | '/_app/teacher/students'
+    | '/_app/tutor/comments'
+    | '/_app/tutor/dashboard'
+    | '/_app/tutor/profile'
+    | '/_app/tutor/responsibility'
+    | '/_app/tutor/social-activity'
+    | '/_app/tutor/students'
+    | '/_app/tutor/tutor-scores'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -271,26 +646,166 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/tutor/grades': {
-      id: '/_app/tutor/grades'
-      path: '/grades'
-      fullPath: '/tutor/grades'
-      preLoaderRoute: typeof AppTutorGradesRouteImport
+    '/_app/tutor/tutor-scores': {
+      id: '/_app/tutor/tutor-scores'
+      path: '/tutor-scores'
+      fullPath: '/tutor/tutor-scores'
+      preLoaderRoute: typeof AppTutorTutorScoresRouteImport
       parentRoute: typeof AppTutorRoute
     }
-    '/_app/teacher/grades': {
-      id: '/_app/teacher/grades'
-      path: '/grades'
-      fullPath: '/teacher/grades'
-      preLoaderRoute: typeof AppTeacherGradesRouteImport
+    '/_app/tutor/students': {
+      id: '/_app/tutor/students'
+      path: '/students'
+      fullPath: '/tutor/students'
+      preLoaderRoute: typeof AppTutorStudentsRouteImport
+      parentRoute: typeof AppTutorRoute
+    }
+    '/_app/tutor/social-activity': {
+      id: '/_app/tutor/social-activity'
+      path: '/social-activity'
+      fullPath: '/tutor/social-activity'
+      preLoaderRoute: typeof AppTutorSocialActivityRouteImport
+      parentRoute: typeof AppTutorRoute
+    }
+    '/_app/tutor/responsibility': {
+      id: '/_app/tutor/responsibility'
+      path: '/responsibility'
+      fullPath: '/tutor/responsibility'
+      preLoaderRoute: typeof AppTutorResponsibilityRouteImport
+      parentRoute: typeof AppTutorRoute
+    }
+    '/_app/tutor/profile': {
+      id: '/_app/tutor/profile'
+      path: '/profile'
+      fullPath: '/tutor/profile'
+      preLoaderRoute: typeof AppTutorProfileRouteImport
+      parentRoute: typeof AppTutorRoute
+    }
+    '/_app/tutor/dashboard': {
+      id: '/_app/tutor/dashboard'
+      path: '/dashboard'
+      fullPath: '/tutor/dashboard'
+      preLoaderRoute: typeof AppTutorDashboardRouteImport
+      parentRoute: typeof AppTutorRoute
+    }
+    '/_app/tutor/comments': {
+      id: '/_app/tutor/comments'
+      path: '/comments'
+      fullPath: '/tutor/comments'
+      preLoaderRoute: typeof AppTutorCommentsRouteImport
+      parentRoute: typeof AppTutorRoute
+    }
+    '/_app/teacher/students': {
+      id: '/_app/teacher/students'
+      path: '/students'
+      fullPath: '/teacher/students'
+      preLoaderRoute: typeof AppTeacherStudentsRouteImport
       parentRoute: typeof AppTeacherRoute
     }
-    '/_app/student/requests': {
-      id: '/_app/student/requests'
-      path: '/requests'
-      fullPath: '/student/requests'
-      preLoaderRoute: typeof AppStudentRequestsRouteImport
+    '/_app/teacher/profile': {
+      id: '/_app/teacher/profile'
+      path: '/profile'
+      fullPath: '/teacher/profile'
+      preLoaderRoute: typeof AppTeacherProfileRouteImport
+      parentRoute: typeof AppTeacherRoute
+    }
+    '/_app/teacher/monthly-scores': {
+      id: '/_app/teacher/monthly-scores'
+      path: '/monthly-scores'
+      fullPath: '/teacher/monthly-scores'
+      preLoaderRoute: typeof AppTeacherMonthlyScoresRouteImport
+      parentRoute: typeof AppTeacherRoute
+    }
+    '/_app/teacher/groups': {
+      id: '/_app/teacher/groups'
+      path: '/groups'
+      fullPath: '/teacher/groups'
+      preLoaderRoute: typeof AppTeacherGroupsRouteImport
+      parentRoute: typeof AppTeacherRoute
+    }
+    '/_app/teacher/dashboard': {
+      id: '/_app/teacher/dashboard'
+      path: '/dashboard'
+      fullPath: '/teacher/dashboard'
+      preLoaderRoute: typeof AppTeacherDashboardRouteImport
+      parentRoute: typeof AppTeacherRoute
+    }
+    '/_app/teacher/comments': {
+      id: '/_app/teacher/comments'
+      path: '/comments'
+      fullPath: '/teacher/comments'
+      preLoaderRoute: typeof AppTeacherCommentsRouteImport
+      parentRoute: typeof AppTeacherRoute
+    }
+    '/_app/teacher/assignment-scores': {
+      id: '/_app/teacher/assignment-scores'
+      path: '/assignment-scores'
+      fullPath: '/teacher/assignment-scores'
+      preLoaderRoute: typeof AppTeacherAssignmentScoresRouteImport
+      parentRoute: typeof AppTeacherRoute
+    }
+    '/_app/student/scores': {
+      id: '/_app/student/scores'
+      path: '/scores'
+      fullPath: '/student/scores'
+      preLoaderRoute: typeof AppStudentScoresRouteImport
       parentRoute: typeof AppStudentRoute
+    }
+    '/_app/student/profile': {
+      id: '/_app/student/profile'
+      path: '/profile'
+      fullPath: '/student/profile'
+      preLoaderRoute: typeof AppStudentProfileRouteImport
+      parentRoute: typeof AppStudentRoute
+    }
+    '/_app/student/notifications': {
+      id: '/_app/student/notifications'
+      path: '/notifications'
+      fullPath: '/student/notifications'
+      preLoaderRoute: typeof AppStudentNotificationsRouteImport
+      parentRoute: typeof AppStudentRoute
+    }
+    '/_app/student/new-request': {
+      id: '/_app/student/new-request'
+      path: '/new-request'
+      fullPath: '/student/new-request'
+      preLoaderRoute: typeof AppStudentNewRequestRouteImport
+      parentRoute: typeof AppStudentRoute
+    }
+    '/_app/student/dashboard': {
+      id: '/_app/student/dashboard'
+      path: '/dashboard'
+      fullPath: '/student/dashboard'
+      preLoaderRoute: typeof AppStudentDashboardRouteImport
+      parentRoute: typeof AppStudentRoute
+    }
+    '/_app/student/attendance': {
+      id: '/_app/student/attendance'
+      path: '/attendance'
+      fullPath: '/student/attendance'
+      preLoaderRoute: typeof AppStudentAttendanceRouteImport
+      parentRoute: typeof AppStudentRoute
+    }
+    '/_app/student/assignments': {
+      id: '/_app/student/assignments'
+      path: '/assignments'
+      fullPath: '/student/assignments'
+      preLoaderRoute: typeof AppStudentAssignmentsRouteImport
+      parentRoute: typeof AppStudentRoute
+    }
+    '/_app/student/activity-requests': {
+      id: '/_app/student/activity-requests'
+      path: '/activity-requests'
+      fullPath: '/student/activity-requests'
+      preLoaderRoute: typeof AppStudentActivityRequestsRouteImport
+      parentRoute: typeof AppStudentRoute
+    }
+    '/_app/admin/tutors': {
+      id: '/_app/admin/tutors'
+      path: '/tutors'
+      fullPath: '/admin/tutors'
+      preLoaderRoute: typeof AppAdminTutorsRouteImport
+      parentRoute: typeof AppAdminRoute
     }
     '/_app/admin/students': {
       id: '/_app/admin/students'
@@ -299,18 +814,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminStudentsRouteImport
       parentRoute: typeof AppAdminRoute
     }
-    '/_app/admin/risk': {
-      id: '/_app/admin/risk'
-      path: '/risk'
-      fullPath: '/admin/risk'
-      preLoaderRoute: typeof AppAdminRiskRouteImport
+    '/_app/admin/settings': {
+      id: '/_app/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AppAdminSettingsRouteImport
       parentRoute: typeof AppAdminRoute
     }
-    '/_app/admin/requests': {
-      id: '/_app/admin/requests'
-      path: '/requests'
-      fullPath: '/admin/requests'
-      preLoaderRoute: typeof AppAdminRequestsRouteImport
+    '/_app/admin/risk-monitoring': {
+      id: '/_app/admin/risk-monitoring'
+      path: '/risk-monitoring'
+      fullPath: '/admin/risk-monitoring'
+      preLoaderRoute: typeof AppAdminRiskMonitoringRouteImport
       parentRoute: typeof AppAdminRoute
     }
     '/_app/admin/reports': {
@@ -320,6 +835,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminReportsRouteImport
       parentRoute: typeof AppAdminRoute
     }
+    '/_app/admin/recovery': {
+      id: '/_app/admin/recovery'
+      path: '/recovery'
+      fullPath: '/admin/recovery'
+      preLoaderRoute: typeof AppAdminRecoveryRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
     '/_app/admin/ranking': {
       id: '/_app/admin/ranking'
       path: '/ranking'
@@ -327,32 +849,126 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminRankingRouteImport
       parentRoute: typeof AppAdminRoute
     }
-    '/_app/admin/audit': {
-      id: '/_app/admin/audit'
-      path: '/audit'
-      fullPath: '/admin/audit'
-      preLoaderRoute: typeof AppAdminAuditRouteImport
+    '/_app/admin/penalties': {
+      id: '/_app/admin/penalties'
+      path: '/penalties'
+      fullPath: '/admin/penalties'
+      preLoaderRoute: typeof AppAdminPenaltiesRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/mentors': {
+      id: '/_app/admin/mentors'
+      path: '/mentors'
+      fullPath: '/admin/mentors'
+      preLoaderRoute: typeof AppAdminMentorsRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/groups': {
+      id: '/_app/admin/groups'
+      path: '/groups'
+      fullPath: '/admin/groups'
+      preLoaderRoute: typeof AppAdminGroupsRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/employment': {
+      id: '/_app/admin/employment'
+      path: '/employment'
+      fullPath: '/admin/employment'
+      preLoaderRoute: typeof AppAdminEmploymentRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/discipline': {
+      id: '/_app/admin/discipline'
+      path: '/discipline'
+      fullPath: '/admin/discipline'
+      preLoaderRoute: typeof AppAdminDisciplineRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/dashboard': {
+      id: '/_app/admin/dashboard'
+      path: '/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AppAdminDashboardRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/audit-log': {
+      id: '/_app/admin/audit-log'
+      path: '/audit-log'
+      fullPath: '/admin/audit-log'
+      preLoaderRoute: typeof AppAdminAuditLogRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/attendance': {
+      id: '/_app/admin/attendance'
+      path: '/attendance'
+      fullPath: '/admin/attendance'
+      preLoaderRoute: typeof AppAdminAttendanceRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/assignments': {
+      id: '/_app/admin/assignments'
+      path: '/assignments'
+      fullPath: '/admin/assignments'
+      preLoaderRoute: typeof AppAdminAssignmentsRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/activity-requests': {
+      id: '/_app/admin/activity-requests'
+      path: '/activity-requests'
+      fullPath: '/admin/activity-requests'
+      preLoaderRoute: typeof AppAdminActivityRequestsRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/academic': {
+      id: '/_app/admin/academic'
+      path: '/academic'
+      fullPath: '/admin/academic'
+      preLoaderRoute: typeof AppAdminAcademicRouteImport
       parentRoute: typeof AppAdminRoute
     }
   }
 }
 
 interface AppAdminRouteChildren {
-  AppAdminAuditRoute: typeof AppAdminAuditRoute
+  AppAdminAcademicRoute: typeof AppAdminAcademicRoute
+  AppAdminActivityRequestsRoute: typeof AppAdminActivityRequestsRoute
+  AppAdminAssignmentsRoute: typeof AppAdminAssignmentsRoute
+  AppAdminAttendanceRoute: typeof AppAdminAttendanceRoute
+  AppAdminAuditLogRoute: typeof AppAdminAuditLogRoute
+  AppAdminDashboardRoute: typeof AppAdminDashboardRoute
+  AppAdminDisciplineRoute: typeof AppAdminDisciplineRoute
+  AppAdminEmploymentRoute: typeof AppAdminEmploymentRoute
+  AppAdminGroupsRoute: typeof AppAdminGroupsRoute
+  AppAdminMentorsRoute: typeof AppAdminMentorsRoute
+  AppAdminPenaltiesRoute: typeof AppAdminPenaltiesRoute
   AppAdminRankingRoute: typeof AppAdminRankingRoute
+  AppAdminRecoveryRoute: typeof AppAdminRecoveryRoute
   AppAdminReportsRoute: typeof AppAdminReportsRoute
-  AppAdminRequestsRoute: typeof AppAdminRequestsRoute
-  AppAdminRiskRoute: typeof AppAdminRiskRoute
+  AppAdminRiskMonitoringRoute: typeof AppAdminRiskMonitoringRoute
+  AppAdminSettingsRoute: typeof AppAdminSettingsRoute
   AppAdminStudentsRoute: typeof AppAdminStudentsRoute
+  AppAdminTutorsRoute: typeof AppAdminTutorsRoute
 }
 
 const AppAdminRouteChildren: AppAdminRouteChildren = {
-  AppAdminAuditRoute: AppAdminAuditRoute,
+  AppAdminAcademicRoute: AppAdminAcademicRoute,
+  AppAdminActivityRequestsRoute: AppAdminActivityRequestsRoute,
+  AppAdminAssignmentsRoute: AppAdminAssignmentsRoute,
+  AppAdminAttendanceRoute: AppAdminAttendanceRoute,
+  AppAdminAuditLogRoute: AppAdminAuditLogRoute,
+  AppAdminDashboardRoute: AppAdminDashboardRoute,
+  AppAdminDisciplineRoute: AppAdminDisciplineRoute,
+  AppAdminEmploymentRoute: AppAdminEmploymentRoute,
+  AppAdminGroupsRoute: AppAdminGroupsRoute,
+  AppAdminMentorsRoute: AppAdminMentorsRoute,
+  AppAdminPenaltiesRoute: AppAdminPenaltiesRoute,
   AppAdminRankingRoute: AppAdminRankingRoute,
+  AppAdminRecoveryRoute: AppAdminRecoveryRoute,
   AppAdminReportsRoute: AppAdminReportsRoute,
-  AppAdminRequestsRoute: AppAdminRequestsRoute,
-  AppAdminRiskRoute: AppAdminRiskRoute,
+  AppAdminRiskMonitoringRoute: AppAdminRiskMonitoringRoute,
+  AppAdminSettingsRoute: AppAdminSettingsRoute,
   AppAdminStudentsRoute: AppAdminStudentsRoute,
+  AppAdminTutorsRoute: AppAdminTutorsRoute,
 }
 
 const AppAdminRouteWithChildren = AppAdminRoute._addFileChildren(
@@ -360,11 +976,25 @@ const AppAdminRouteWithChildren = AppAdminRoute._addFileChildren(
 )
 
 interface AppStudentRouteChildren {
-  AppStudentRequestsRoute: typeof AppStudentRequestsRoute
+  AppStudentActivityRequestsRoute: typeof AppStudentActivityRequestsRoute
+  AppStudentAssignmentsRoute: typeof AppStudentAssignmentsRoute
+  AppStudentAttendanceRoute: typeof AppStudentAttendanceRoute
+  AppStudentDashboardRoute: typeof AppStudentDashboardRoute
+  AppStudentNewRequestRoute: typeof AppStudentNewRequestRoute
+  AppStudentNotificationsRoute: typeof AppStudentNotificationsRoute
+  AppStudentProfileRoute: typeof AppStudentProfileRoute
+  AppStudentScoresRoute: typeof AppStudentScoresRoute
 }
 
 const AppStudentRouteChildren: AppStudentRouteChildren = {
-  AppStudentRequestsRoute: AppStudentRequestsRoute,
+  AppStudentActivityRequestsRoute: AppStudentActivityRequestsRoute,
+  AppStudentAssignmentsRoute: AppStudentAssignmentsRoute,
+  AppStudentAttendanceRoute: AppStudentAttendanceRoute,
+  AppStudentDashboardRoute: AppStudentDashboardRoute,
+  AppStudentNewRequestRoute: AppStudentNewRequestRoute,
+  AppStudentNotificationsRoute: AppStudentNotificationsRoute,
+  AppStudentProfileRoute: AppStudentProfileRoute,
+  AppStudentScoresRoute: AppStudentScoresRoute,
 }
 
 const AppStudentRouteWithChildren = AppStudentRoute._addFileChildren(
@@ -372,11 +1002,23 @@ const AppStudentRouteWithChildren = AppStudentRoute._addFileChildren(
 )
 
 interface AppTeacherRouteChildren {
-  AppTeacherGradesRoute: typeof AppTeacherGradesRoute
+  AppTeacherAssignmentScoresRoute: typeof AppTeacherAssignmentScoresRoute
+  AppTeacherCommentsRoute: typeof AppTeacherCommentsRoute
+  AppTeacherDashboardRoute: typeof AppTeacherDashboardRoute
+  AppTeacherGroupsRoute: typeof AppTeacherGroupsRoute
+  AppTeacherMonthlyScoresRoute: typeof AppTeacherMonthlyScoresRoute
+  AppTeacherProfileRoute: typeof AppTeacherProfileRoute
+  AppTeacherStudentsRoute: typeof AppTeacherStudentsRoute
 }
 
 const AppTeacherRouteChildren: AppTeacherRouteChildren = {
-  AppTeacherGradesRoute: AppTeacherGradesRoute,
+  AppTeacherAssignmentScoresRoute: AppTeacherAssignmentScoresRoute,
+  AppTeacherCommentsRoute: AppTeacherCommentsRoute,
+  AppTeacherDashboardRoute: AppTeacherDashboardRoute,
+  AppTeacherGroupsRoute: AppTeacherGroupsRoute,
+  AppTeacherMonthlyScoresRoute: AppTeacherMonthlyScoresRoute,
+  AppTeacherProfileRoute: AppTeacherProfileRoute,
+  AppTeacherStudentsRoute: AppTeacherStudentsRoute,
 }
 
 const AppTeacherRouteWithChildren = AppTeacherRoute._addFileChildren(
@@ -384,11 +1026,23 @@ const AppTeacherRouteWithChildren = AppTeacherRoute._addFileChildren(
 )
 
 interface AppTutorRouteChildren {
-  AppTutorGradesRoute: typeof AppTutorGradesRoute
+  AppTutorCommentsRoute: typeof AppTutorCommentsRoute
+  AppTutorDashboardRoute: typeof AppTutorDashboardRoute
+  AppTutorProfileRoute: typeof AppTutorProfileRoute
+  AppTutorResponsibilityRoute: typeof AppTutorResponsibilityRoute
+  AppTutorSocialActivityRoute: typeof AppTutorSocialActivityRoute
+  AppTutorStudentsRoute: typeof AppTutorStudentsRoute
+  AppTutorTutorScoresRoute: typeof AppTutorTutorScoresRoute
 }
 
 const AppTutorRouteChildren: AppTutorRouteChildren = {
-  AppTutorGradesRoute: AppTutorGradesRoute,
+  AppTutorCommentsRoute: AppTutorCommentsRoute,
+  AppTutorDashboardRoute: AppTutorDashboardRoute,
+  AppTutorProfileRoute: AppTutorProfileRoute,
+  AppTutorResponsibilityRoute: AppTutorResponsibilityRoute,
+  AppTutorSocialActivityRoute: AppTutorSocialActivityRoute,
+  AppTutorStudentsRoute: AppTutorStudentsRoute,
+  AppTutorTutorScoresRoute: AppTutorTutorScoresRoute,
 }
 
 const AppTutorRouteWithChildren = AppTutorRoute._addFileChildren(
@@ -419,3 +1073,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
