@@ -25,10 +25,7 @@ export function getScoreForStudentMonth(
   return scores.find((score) => score.studentId === studentId && score.month === month);
 }
 
-export function getStudentsByGroup(
-  group: string,
-  students: TeacherStudent[],
-): TeacherStudent[] {
+export function getStudentsByGroup(group: string, students: TeacherStudent[]): TeacherStudent[] {
   return students.filter((student) => student.group === group);
 }
 

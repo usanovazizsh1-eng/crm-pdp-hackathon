@@ -64,10 +64,7 @@ export function TeacherScoreForm({
   }, [initialValues]);
 
   const studentsInGroup = useMemo(
-    () =>
-      values.group
-        ? students.filter((student) => student.group === values.group)
-        : students,
+    () => (values.group ? students.filter((student) => student.group === values.group) : students),
     [students, values.group],
   );
 
@@ -103,7 +100,8 @@ export function TeacherScoreForm({
                 ...prev,
                 group,
                 studentId:
-                  prev.studentId && students.some((item) => item.id === prev.studentId && item.group === group)
+                  prev.studentId &&
+                  students.some((item) => item.id === prev.studentId && item.group === group)
                     ? prev.studentId
                     : "",
               }))

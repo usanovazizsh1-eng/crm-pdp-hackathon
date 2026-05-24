@@ -38,9 +38,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          Sahifa yuklanmadi
-        </h1>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">Sahifa yuklanmadi</h1>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -69,14 +67,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "PDP Grant Monitoring System" },
-      { name: "description", content: "PDP Grant Monitoring System demo veb ilovasi. Barcha panel va navigatsiya Uzbek tilida." },
+      {
+        name: "description",
+        content:
+          "PDP Grant Monitoring System demo veb ilovasi. Barcha panel va navigatsiya Uzbek tilida.",
+      },
       { name: "author", content: "OpenAI Codex" },
       { property: "og:title", content: "PDP Grant Monitoring System" },
-      { property: "og:description", content: "PDP Grant Monitoring System demo veb ilovasi. Barcha panel va navigatsiya Uzbek tilida." },
+      {
+        property: "og:description",
+        content:
+          "PDP Grant Monitoring System demo veb ilovasi. Barcha panel va navigatsiya Uzbek tilida.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "PDP Grant Monitoring System" },
-      { name: "twitter:description", content: "PDP Grant Monitoring System demo veb ilovasi. Barcha panel va navigatsiya Uzbek tilida." },
+      {
+        name: "twitter:description",
+        content:
+          "PDP Grant Monitoring System demo veb ilovasi. Barcha panel va navigatsiya Uzbek tilida.",
+      },
     ],
     links: [
       {

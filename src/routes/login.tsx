@@ -24,11 +24,20 @@ function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
+  const fillDemoUser = (demoPhone: string, demoPassword: string) => {
+    setPhone(demoPhone);
+    setPassword(demoPassword);
+    setError("");
+  };
+
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     setError("");
     const u = login(phone.trim(), password);
-    if (!u) { setError("Telefon yoki parol noto‘g‘ri"); return; }
+    if (!u) {
+      setError("Telefon yoki parol noto‘g‘ri");
+      return;
+    }
     navigate({ to: roleHome(u.role) });
   };
 
@@ -40,9 +49,7 @@ function LoginPage() {
             <Badge className="w-fit rounded-full bg-white/10 px-3 py-1 text-white hover:bg-white/10">
               Demo platforma
             </Badge>
-            <CardTitle className="text-4xl leading-tight">
-              PDP Grant Monitoring System
-            </CardTitle>
+            <CardTitle className="text-4xl leading-tight">PDP Grant Monitoring System</CardTitle>
           </CardHeader>
           <CardContent className="space-y-5 p-8 pt-0">
             <div className="grid gap-4 sm:grid-cols-2">
@@ -59,16 +66,18 @@ function LoginPage() {
               <div className="text-sm font-semibold">Demo foydalanuvchilar</div>
               <div className="mt-4 space-y-3">
                 {demoUsers.map((user) => (
-                  <div
+                  <button
                     key={user.id}
-                    className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/10 px-4 py-3"
+                    type="button"
+                    onClick={() => fillDemoUser(user.phone, user.password)}
+                    className="flex w-full cursor-pointer items-center justify-between rounded-2xl border border-white/10 bg-black/10 px-4 py-3 text-left transition-colors hover:bg-white/10"
                   >
                     <div>
                       <div className="text-sm font-medium">{roleLabels[user.role]}</div>
                       <div className="text-xs text-slate-400">{user.phone}</div>
                     </div>
                     <div className="text-xs text-slate-400">Parol: 123456</div>
-                  </div>
+                  </button>
                 ))}
               </div>
             </div>
@@ -120,10 +129,15 @@ function LoginPage() {
               </div>
               <div className="mt-3 space-y-2 text-sm text-muted-foreground">
                 {demoUsers.map((user) => (
-                  <div key={user.id} className="flex items-center justify-between gap-3">
+                  <button
+                    key={user.id}
+                    type="button"
+                    onClick={() => fillDemoUser(user.phone, user.password)}
+                    className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border border-border/60 bg-background/70 px-3 py-3 text-left transition-colors hover:bg-background"
+                  >
                     <span>{roleLabels[user.role]}</span>
                     <span className="font-medium text-foreground">{user.phone}</span>
-                  </div>
+                  </button>
                 ))}
               </div>
             </div>

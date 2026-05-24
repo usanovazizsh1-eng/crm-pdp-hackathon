@@ -1,11 +1,6 @@
 import type { MonthlyScoreInput, TeacherStudent } from "@/lib/teacher-mock-data";
 import { TeacherScoreForm } from "@/components/teacher-score-form";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 export function TeacherScoreDialog({
   open,
@@ -27,7 +22,7 @@ export function TeacherScoreDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-2xl rounded-3xl p-0">
+      <DialogContent className="max-w-2xl rounded-3xl p-0">
         <DialogHeader className="border-b border-border/70 px-6 py-5">
           <DialogTitle>{title}</DialogTitle>
         </DialogHeader>

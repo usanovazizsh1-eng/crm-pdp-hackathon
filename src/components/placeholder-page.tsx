@@ -28,9 +28,7 @@ export function PlaceholderPage({
             <Badge variant="secondary" className="rounded-full px-3 py-1">
               Demo bo'lim
             </Badge>
-            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground">
-              {title}
-            </h1>
+            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground">{title}</h1>
           </div>
           <div className="grid w-full max-w-sm grid-cols-2 gap-3">
             <StatusCard label="Holat" value="Demo" />
@@ -133,13 +131,7 @@ function ContentCard({ label }: { label: string }) {
   );
 }
 
-function PlaceholderTable({
-  title,
-  columns,
-}: {
-  title: string;
-  columns: string[];
-}) {
+function PlaceholderTable({ title, columns }: { title: string; columns: string[] }) {
   return (
     <Card className="rounded-[24px] border-border/70 shadow-sm">
       <CardHeader className="gap-4">
